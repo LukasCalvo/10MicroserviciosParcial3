@@ -49,13 +49,13 @@ services:
           memory: 150M
 
   eureka-server:
-    build: ./EurekaServer
+    build: ./Eureka
     container_name: eureka-server
     ports:
       - "8761:8761"
 
   api-gateway:
-    build: ./ApiGateway
+    build: ./Gateway
     container_name: api-gateway
     ports:
       - "80:80"
