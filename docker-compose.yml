@@ -25,10 +25,8 @@ services:
       - "3306:3306"
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-
     tmpfs:
       - /var/lib/mysql
-      
     deploy:
       resources:
         limits:
@@ -49,3 +47,117 @@ services:
       resources:
         limits:
           memory: 150M
+
+  eureka-server:
+    build: ./EurekaServer
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+
+  api-gateway:
+    build: ./ApiGateway
+    container_name: api-gateway
+    ports:
+      - "80:80"
+    depends_on:
+      - eureka-server
+
+  auth-service:
+    build: ./AuthService
+    container_name: auth-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  game-catalog:
+    build: ./GameCatalog
+    container_name: game-catalog
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  wallet-service:
+    build: ./WalletService
+    container_name: wallet-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  inventory-service:
+    build: ./InventoryService
+    container_name: inventory-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  support-service:
+    build: ./SupportService
+    container_name: support-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  order-service:
+    build: ./OrderService
+    container_name: order-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  payment-service:
+    build: ./PaymentService
+    container_name: payment-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  key-delivery:
+    build: ./KeyDelivery
+    container_name: key-delivery
+    ports:
+      - "8087:8087"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  seller-service:
+    build: ./SellerService
+    container_name: seller-service
+    ports:
+      - "8088:8088"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
+
+  review-service:
+    build: ./ReviewService
+    container_name: review-service
+    ports:
+      - "8089:8089"
+    depends_on:
+      - eureka-server
+      - mysql-server
+      - kafka
